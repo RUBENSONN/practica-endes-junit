@@ -1,4 +1,4 @@
-package edu.tuGalindoPedrazaRuben.endes;
+package edu.GalindoPedrazaRuben.endes;
 
 public class Calculadora {
 

@@ -1,39 +1,39 @@
 package edu.GalindoPedrazaRuben.endes;
 
-/**
- * Clase que proporciona operaciones aritméticas básicas.
- * Parte de la práctica de Entornos de Desarrollo.
- *
- * @author Tu Nombre
- */
-public class Calculadora {
 
-    /**
-     * Suma dos números enteros.
-     * @param a Primer sumando.
-     * @param b Segundo sumando.
-     * @return La suma de a y b.
-     */
-    public int sumar(int a, int b) {
-        return a + b;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class CalculadoraTest {
+
+
+    Calculadora calc = new Calculadora();
+
+    @Test
+    void testSumar() {
+        assertEquals(5, calc.sumar(2, 3));
     }
 
-    public int restar(int a, int b) {
-        return a - b;
+    @Test
+    void testRestar() {
+        assertEquals(1, calc.restar(3, 2));
     }
 
-    public int multiplicar(int a, int b) {
-        return a * b;
+    @Test
+    void testMultiplicar() {
+        assertEquals(6, calc.multiplicar(2, 3));
     }
 
-    /**
-     * Divide dos números.
-     * @throws IllegalArgumentException si el divisor es cero.
-     */
-    public double dividir(double a, double b) {
-        if (b == 0) {
-            throw new IllegalArgumentException("No se puede dividir por cero");
-        }
-        return a / b;
+    @Test
+    void testDividir() {
+        assertEquals(2.0, calc.dividir(4, 2));
+    }
+
+    @Test
+    void testDivisionPorCero() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            calc.dividir(10, 0);
+        });
     }
 }
